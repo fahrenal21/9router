@@ -1,6 +1,8 @@
 services:
   9router:
-    image: decolua/9router:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: 9router
     restart: always
     ports:
@@ -15,6 +17,8 @@ services:
       HOSTNAME: "0.0.0.0"
       NODE_ENV: production
       HEADROOM_URL: http://headroom:8787
+      BASE_URL: https://router.fahrenal.dev
+      NEXT_PUBLIC_BASE_URL: https://router.fahrenal.dev
     depends_on:
       - headroom
 
